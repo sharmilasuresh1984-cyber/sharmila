@@ -18,6 +18,7 @@
 body {
     background: #080b20;
     color: white;
+    overflow-x: hidden;
 }
 
 header {
@@ -26,18 +27,38 @@ header {
     align-items: center;
     padding: 25px 8%;
     background: #11152e;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 .logo {
     font-size: 27px;
     color: #a78bfa;
     font-weight: bold;
+    animation: float 3s infinite ease-in-out;
 }
 
 nav a {
     color: white;
     text-decoration: none;
     margin-left: 22px;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: #c084fc;
+    bottom: -6px;
+    left: 0;
+    transition: .4s;
+}
+
+nav a:hover::after {
+    width: 100%;
 }
 
 nav a:hover {
@@ -52,7 +73,15 @@ nav a:hover {
     justify-content: center;
     text-align: center;
     padding: 30px;
-    background: linear-gradient(135deg,#15133e,#482477,#10172f);
+    background: linear-gradient(
+        -45deg,
+        #15133e,
+        #482477,
+        #10172f,
+        #31205c
+    );
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
 }
 
 .hero h1 {
@@ -63,6 +92,7 @@ nav a:hover {
 
 .hero h1 span {
     color: #d8b4fe;
+    text-shadow: 0 0 20px #a855f7;
 }
 
 .hero p {
@@ -70,6 +100,7 @@ nav a:hover {
     line-height: 1.8;
     color: #e0d7f5;
     font-size: 18px;
+    animation: appear 2s ease;
 }
 
 .btn {
@@ -81,11 +112,14 @@ nav a:hover {
     border-radius: 30px;
     margin-top: 30px;
     transition: .3s;
+    box-shadow: 0 0 15px #a855f7;
+    animation: appear 2.5s ease;
 }
 
 .btn:hover {
     background: #7e22ce;
-    transform: scale(1.08);
+    transform: scale(1.1);
+    box-shadow: 0 0 30px #c084fc;
 }
 
 section {
@@ -121,13 +155,20 @@ h2 {
 }
 
 .card:hover {
-    transform: translateY(-12px);
+    transform: translateY(-15px) scale(1.04);
     background: #30204f;
+    box-shadow: 0 10px 30px #a855f755;
 }
 
 .card .emoji {
     font-size: 45px;
     margin-bottom: 20px;
+    display: inline-block;
+    transition: .4s;
+}
+
+.card:hover .emoji {
+    transform: rotate(15deg) scale(1.2);
 }
 
 .card h3 {
@@ -154,6 +195,36 @@ footer {
     color: #aaa;
 }
 
+/* Scroll Reveal Animation */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Floating Animation */
+@keyframes float {
+    0%,100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Background Animation */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Heading Animation */
 @keyframes appear {
     from {
         opacity: 0;
@@ -174,6 +245,14 @@ footer {
     nav a {
         margin: 7px;
         font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
     }
 }
 </style>
@@ -203,9 +282,8 @@ footer {
     <a href="#about" class="btn">Explore Now →</a>
 </div>
 
-<section class="about" id="about">
+<section class="about reveal" id="about">
     <h2>About Us</h2>
-
     <p>
         Welcome to our creative space!
         We believe every great idea starts with
@@ -215,11 +293,10 @@ footer {
     </p>
 </section>
 
-<section id="services">
+<section id="services" class="reveal">
     <h2>Our Features</h2>
 
     <div class="cards">
-
         <div class="card">
             <div class="emoji">💡</div>
             <h3>Innovation</h3>
@@ -237,11 +314,10 @@ footer {
             <h3>Creativity</h3>
             <p>Transform imagination into beautiful creations.</p>
         </div>
-
     </div>
 </section>
 
-<section class="contact" id="contact">
+<section class="contact reveal" id="contact">
     <h2>Let's Connect!</h2>
     <p>Thank you for visiting our creative world.</p>
     <a href="mailto:hello@example.com" class="btn">
@@ -252,6 +328,23 @@ footer {
 <footer>
     © 2026 Creative World | Designed with ❤️
 </footer>
+
+<script>
+const revealElements = document.querySelectorAll(".reveal");
+
+function revealOnScroll() {
+    revealElements.forEach(element => {
+        const position = element.getBoundingClientRect().top;
+
+        if (position < window.innerHeight - 100) {
+            element.classList.add("active");
+        }
+    });
+}
+
+window.addEventListener("scroll", revealOnScroll);
+window.addEventListener("load", revealOnScroll);
+</script>
 
 </body>
 </html>
